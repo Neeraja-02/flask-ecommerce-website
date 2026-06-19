@@ -1,0 +1,146 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<section class="py-5 mt-5 min-vh-100">
+    <div class="container reveal-on-scroll">
+        <h2 class="fw-bold mb-4">Secure <span class="text-gradient">Checkout</span></h2>
+        
+        <form action="{{ url_for('checkout') }}" method="POST">
+            <div class="row gx-5">
+                <div class="col-lg-7">
+                    <div class="glass-panel p-4 mb-4">
+                        <h4 class="fw-bold mb-3"><i class="bi bi-geo-alt text-neon-cyan me-2"></i> Shipping Address</h4>
+                        <div class="mb-3">
+                            <label class="form-label text-light-50">Full Address</label>
+                            <textarea name="address" class="form-control glass-input py-2" rows="3" placeholder="123 Future Street, Cyber City, NY 10001" required></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-panel p-4 mb-4">
+                        <h4 class="fw-bold mb-3"><i class="bi bi-credit-card text-neon-purple me-2"></i> Payment Method</h4>
+                        
+                        <div class="form-check mb-3 glass-input rounded p-3 border border-secondary">
+                            <input class="form-check-input ms-1 me-3" type="radio" name="payment_method" id="payCard" value="Credit Card" checked>
+                            <label class="form-check-label w-100" for="payCard">
+                                <div class="d-flex justify-content-between">
+                                    <span>Credit / Debit Card</span>
+                                    <div class="d-flex gap-2">
+                                        <i class="bi bi-cc-visa text-white fs-5"></i>
+                                        <i class="bi bi-cc-mastercard text-white fs-5"></i>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                        
+                        <div class="form-check mb-3 glass-input rounded p-3 border border-secondary">
+                            <input class="form-check-input ms-1 me-3" type="radio" name="payment_method" id="payPhonePe" value="PhonePe">
+                            <label class="form-check-label w-100" for="payPhonePe">
+                                <div class="d-flex justify-content-between">
+                                    <span>PhonePe</span>
+                                    <i class="bi bi-phone text-primary fs-5"></i>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div class="form-check mb-3 glass-input rounded p-3 border border-secondary">
+                            <input class="form-check-input ms-1 me-3" type="radio" name="payment_method" id="payPaytm" value="Paytm">
+                            <label class="form-check-label w-100" for="payPaytm">
+                                <div class="d-flex justify-content-between">
+                                    <span>Paytm</span>
+                                    <i class="bi bi-wallet2 text-info fs-5"></i>
+                                </div>
+                            </label>
+                        </div>
+                        <div class="form-check mb-3 glass-input rounded p-3 border border-secondary">
+                            <input class="form-check-input ms-1 me-3" type="radio" name="payment_method" id="payCOD" value="Cash on Delivery">
+                            <label class="form-check-label w-100" for="payCOD">
+                                <span>Cash on Delivery</span>
+                            </label>
+                        </div>
+                        
+                        <!-- Mock Card Input -->
+                        <div id="cardDetails" class="mt-4 p-3 bg-dark rounded border border-secondary" style="display: block;">
+                            <div class="mb-3">
+                                <label class="form-label text-light-50 small">Card Number</label>
+                                <input type="text" class="form-control glass-input" placeholder="0000 0000 0000 0000">
+                            </div>
+                            <div class="row">
+                                <div class="col-6">
+                                    <label class="form-label text-light-50 small">Expiry</label>
+                                    <input type="text" class="form-control glass-input" placeholder="MM/YY">
+                                </div>
+                                <div class="col-6">
+                                    <label class="form-label text-light-50 small">CVV</label>
+                                    <input type="text" class="form-control glass-input" placeholder="123" maxlength="4" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- UPI Input (Visible only for PhonePe/Paytm) -->
+                        <div id="upiDetails" class="mt-4 p-3 bg-dark rounded border border-secondary" style="display: none;">
+                            <div class="mb-3">
+                                <label class="form-label text-light-50 small">Enter Your UPI ID</label>
+                                <input type="text" class="form-control glass-input" placeholder="username@upi">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-5">
+                    <div class="glass-panel p-4 sticky-top" style="top: 100px;">
+                        <h4 class="fw-bold mb-4">Total Amount</h4>
+                        <div class="d-flex justify-content-between mb-2 text-light-50">
+                            <span>Subtotal</span>
+                            <span>${{ "%.2f"|format(total) }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2 text-light-50">
+                            <span>Tax (8%)</span>
+                            <span>${{ "%.2f"|format(total * 0.08) }}</span>
+                        </div>
+                        <hr class="border-secondary">
+                        <div class="d-flex justify-content-between mb-4">
+                            <span class="fw-bold fs-5">Grand Total</span>
+                            <span class="text-gradient fw-bold fs-4">${{ "%.2f"|format(total * 1.08) }}</span>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-neon-purple rounded-pill w-100 py-3 fw-bold fs-5">Confirm Payment <i class="bi bi-lock ms-2"></i></button>
+                        
+                        <p class="text-center text-light-50 small mt-3"><i class="bi bi-shield-lock text-success"></i> 256-bit SSL Encrypted Payment</p>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>
+
+<script>
+    // Mock JS for Payment Selection
+    document.addEventListener('DOMContentLoaded', () => {
+        const payCard = document.getElementById('payCard');
+        const payCOD = document.getElementById('payCOD');
+        const payPhonePe = document.getElementById('payPhonePe');
+        const payPaytm = document.getElementById('payPaytm');
+        
+        const cardDetails = document.getElementById('cardDetails');
+        const upiDetails = document.getElementById('upiDetails');
+        
+        function updateFormDisplay() {
+            if (payCard.checked) {
+                cardDetails.style.display = 'block';
+                upiDetails.style.display = 'none';
+            } else if (payPhonePe.checked || payPaytm.checked) {
+                cardDetails.style.display = 'none';
+                upiDetails.style.display = 'block';
+            } else if (payCOD.checked) {
+                cardDetails.style.display = 'none';
+                upiDetails.style.display = 'none';
+            }
+        }
+        
+        payCOD.addEventListener('change', updateFormDisplay);
+        payPhonePe.addEventListener('change', updateFormDisplay);
+        payPaytm.addEventListener('change', updateFormDisplay);
+        payCard.addEventListener('change', updateFormDisplay);
+    });
+</script>
+{% endblock %}

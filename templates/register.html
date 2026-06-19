@@ -1,0 +1,47 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<section class="py-5 d-flex align-items-center min-vh-100">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5 reveal-on-scroll">
+                <div class="glass-panel p-5">
+                    <div class="text-center mb-4">
+                        <i class="bi bi-person-plus fs-1 text-neon-purple mb-3 d-inline-block anti-gravity-img"></i>
+                        <h2 class="fw-bold text-gradient">Create Account</h2>
+                        <p class="text-muted">Join the anti-gravity shopping revolution</p>
+                    </div>
+                    
+                    <form action="{{ url_for('register') }}" method="POST">
+                        <div class="mb-3">
+                            <label class="form-label text-light-50">Username</label>
+                            <input type="text" name="username" class="form-control glass-input py-2 rounded-pill px-4" placeholder="cool_shopper_99" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-light-50">Email Address</label>
+                            <input type="email" name="email" class="form-control glass-input py-2 rounded-pill px-4" placeholder="name@example.com" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-light-50">Password</label>
+                            <input type="password" name="password" class="form-control glass-input py-2 rounded-pill px-4" placeholder="••••••••" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label text-light-50">Account Type</label>
+                            <select name="role" class="form-select glass-input py-2 rounded-pill px-4 bg-dark text-white">
+                                <option value="customer">Customer</option>
+                                <option value="vendor">Vendor (Sell Products)</option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-outline-neon rounded-pill w-100 py-2 fw-bold">Sign Up <i class="bi bi-check2 ms-2"></i></button>
+                    </form>
+                    
+                    <div class="text-center mt-4 text-light-50 small">
+                        Already have an account? <a href="{{ url_for('login') }}" class="text-neon-purple fw-bold text-decoration-none">Sign In</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

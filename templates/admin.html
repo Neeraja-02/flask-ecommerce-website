@@ -1,0 +1,153 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<section class="py-5 mt-5 min-vh-100">
+    <div class="container reveal-on-scroll">
+        <h2 class="fw-bold mb-4"><i class="bi bi-shield-lock text-gradient me-2"></i> Admin Control Panel</h2>
+
+        <div class="row gx-4 mb-5">
+            <div class="col-md-3">
+                <div class="glass-panel p-4 text-center">
+                    <h6 class="text-light-50">Total Users</h6>
+                    <h2 class="fw-bold text-white">{{ users|length }}</h2>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="glass-panel p-4 text-center">
+                    <h6 class="text-light-50">Total Products</h6>
+                    <h2 class="fw-bold text-neon-cyan">{{ products|length }}</h2>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="glass-panel p-4 text-center">
+                    <h6 class="text-light-50">Total Orders</h6>
+                    <h2 class="fw-bold text-neon-purple">{{ orders|length }}</h2>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="glass-panel p-4 text-center">
+                    <h6 class="text-light-50">Revenue</h6>
+                    <h2 class="fw-bold text-success">$0.00</h2>
+                </div>
+            </div>
+        </div>
+
+        <ul class="nav nav-pills mb-4 gap-2" id="adminTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="btn btn-outline-neon active rounded-pill px-4" data-bs-toggle="tab" data-bs-target="#usersTab" type="button" role="tab">Manage Users</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="btn btn-outline-neon rounded-pill px-4" data-bs-toggle="tab" data-bs-target="#productsTab" type="button" role="tab">All Products</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="btn btn-outline-neon rounded-pill px-4" data-bs-toggle="tab" data-bs-target="#ordersTab" type="button" role="tab">Recent Orders</button>
+            </li>
+        </ul>
+
+        <div class="tab-content glass-panel p-4" id="adminTabsContent">
+            <!-- Users Tab -->
+            <div class="tab-pane fade show active" id="usersTab" role="tabpanel">
+                <h4 class="fw-bold mb-4">Registered Users</h4>
+                <div class="table-responsive">
+                    <table class="table table-dark-glass align-middle">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for u in users %}
+                            <tr>
+                                <td>{{ u.id }}</td>
+                                <td class="fw-bold">{{ u.username }}</td>
+                                <td>{{ u.email }}</td>
+                                <td>
+                                    {% if u.role == 'admin' %}
+                                    <span class="badge bg-danger">Admin</span>
+                                    {% elif u.role == 'vendor' %}
+                                    <span class="badge bg-info text-dark">Vendor</span>
+                                    {% else %}
+                                    <span class="badge bg-secondary">Customer</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Products Tab -->
+            <div class="tab-pane fade" id="productsTab" role="tabpanel">
+                <h4 class="fw-bold mb-4">All Products</h4>
+                <div class="table-responsive">
+                    <table class="table table-dark-glass align-middle">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Title</th>
+                                <th>Price</th>
+                                <th>Vendor ID</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for p in products %}
+                            <tr>
+                                <td>{{ p.id }}</td>
+                                <td class="fw-bold">{{ p.title }}</td>
+                                <td class="text-neon-cyan">${{ "%.2f"|format(p.price) }}</td>
+                                <td>{{ p.vendor_id }}</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Orders Tab -->
+            <div class="tab-pane fade" id="ordersTab" role="tabpanel">
+                <h4 class="fw-bold mb-4">Recent Orders</h4>
+                <div class="table-responsive">
+                    <table class="table table-dark-glass align-middle">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>User ID</th>
+                                <th>Total Amount</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for o in orders %}
+                            <tr>
+                                <td>#{{ o.id }}</td>
+                                <td>{{ o.user_id }}</td>
+                                <td class="text-neon-purple fw-bold">${{ "%.2f"|format(o.total_amount) }}</td>
+                                <td><span class="badge bg-warning text-dark">{{ o.status }}</span></td>
+                                <td class="text-light-50 small">{{ o.created_at }}</td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="5" class="text-center py-4 text-light-50">No orders placed yet.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

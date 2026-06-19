@@ -1,0 +1,140 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-glow"></div>
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 reveal-on-scroll">
+                <span class="badge bg-neon text-white rounded-pill mb-3 px-3 py-2">Welcome to the Future</span>
+                <h1 class="display-3 fw-bold text-gradient mb-4">Shopping for more Stylish
+                    
+                </h1>
+                <p class="lead text-light-50 mb-5">Discover next-gen gadgets, fashion, and more with our AI-powered recommendations and floating UI elements. Shop faster, shop smarter.</p>
+                <div class="d-flex gap-3">
+                    <a href="#featured" class="btn btn-neon-purple rounded-pill px-5 py-3 fw-bold">Shop Now</a>
+                    <a href="#categories" class="btn btn-outline-neon rounded-pill px-5 py-3 fw-bold">Explore</a>
+                </div>
+            </div>
+            <div class="col-lg-6 mt-5 mt-lg-0 hero-img-container reveal-on-scroll">
+                <!-- Floating elements mock -->
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Floating Headphones" class="img-fluid anti-gravity-img rounded-circle" style="border: 2px solid var(--neon-cyan); box-shadow: 0 0 30px var(--neon-cyan);">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Categories Section -->
+<section id="categories" class="py-5">
+    <div class="container">
+        <h2 class="text-center fw-bold mb-5 reveal-on-scroll">Explore <span class="text-gradient">Categories</span></h2>
+        <div class="row text-center gy-4 justify-content-center reveal-on-scroll">
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="category-card">
+                    <i class="bi bi-laptop"></i>
+                    <span>Electronics</span>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="category-card">
+                    <i class="bi bi-smartwatch"></i>
+                    <span>Wearables</span>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="category-card">
+                    <i class="bi bi-controller"></i>
+                    <span>Gaming</span>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="category-card">
+                    <i class="bi bi-speaker"></i>
+                    <span>Audio</span>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="category-card">
+                    <i class="bi bi-camera"></i>
+                    <span>Cameras</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Products Section -->
+<section id="featured" class="py-5">
+    <div class="container">
+        <h2 class="text-center fw-bold mb-5 reveal-on-scroll">Featured <span class="text-gradient">Products</span></h2>
+        
+        <div class="row gy-4">
+            {% if products %}
+                {% for product in products %}
+                <div class="col-sm-6 col-md-4 col-lg-3 reveal-on-scroll">
+                    <div class="glass-panel product-card anti-gravity-card">
+                        <div class="img-wrapper">
+                            <img src="{{ product.image_url }}" alt="{{ product.title }}">
+                        </div>
+                        <h5 class="fw-bold mt-3 text-truncate">{{ product.title }}</h5>
+                        <p class="text-muted small mb-2 text-truncate">{{ product.description }}</p>
+                        <div class="d-flex justify-content-between align-items-center mt-auto">
+                            <span class="price">${{ "%.2f"|format(product.price) }}</span>
+                            <form action="{{ url_for('add_to_cart', product_id=product.id) }}" method="POST" class="m-0">
+                                <button type="submit" class="btn btn-sm btn-outline-neon rounded-circle" style="width: 40px; height: 40px;"><i class="bi bi-cart-plus"></i></button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="col-12 text-center text-muted py-5 glass-panel reveal-on-scroll">
+                    <i class="bi bi-box2 fs-1 mb-3 d-block"></i>
+                    <h4>No products available right now.</h4>
+                    <p>Check back later or register as a vendor to add some!</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- Contact/Lead Generation Section -->
+<section id="contact" class="py-5 mb-5">
+    <div class="container reveal-on-scroll">
+        <div class="glass-panel p-5 position-relative overflow-hidden">
+            <div class="position-absolute top-0 end-0 p-4 opacity-25">
+                <i class="bi bi-envelope fs-1 text-neon-cyan"></i>
+            </div>
+            <h2 class="fw-bold mb-4">Let's <span class="text-gradient">Connect</span></h2>
+            <form action="{{ url_for('contact') }}" method="POST">
+                <div class="row gy-3">
+                    <div class="col-md-6">
+                        <input type="text" name="name" class="form-control glass-input py-2" placeholder="Your Name" required>
+                    </div>
+                    <div class="col-md-6">
+                        <input type="email" name="email" class="form-control glass-input py-2" placeholder="Your Email" required>
+                    </div>
+                    <div class="col-md-6">
+                        <input type="text" name="phone" class="form-control glass-input py-2" placeholder="Phone Number (Optional)">
+                    </div>
+                    <div class="col-md-6">
+                        <select name="business_inquiry" class="form-select glass-input py-2 bg-dark text-white">
+                            <option value="General">General Inquiry</option>
+                            <option value="Vendor">Become a Vendor</option>
+                            <option value="Support">Customer Support</option>
+                        </select>
+                    </div>
+                    <div class="col-12">
+                        <textarea name="message" class="form-control glass-input py-2" rows="4" placeholder="Your Message" required></textarea>
+                    </div>
+                    <div class="col-12 text-end">
+                        <button type="submit" class="btn btn-neon-purple rounded-pill px-5 py-2">Send Message <i class="bi bi-send ms-2"></i></button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

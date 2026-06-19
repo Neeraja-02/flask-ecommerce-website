@@ -1,0 +1,43 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<section class="py-5 mt-5 min-vh-100">
+    <div class="container reveal-on-scroll">
+        <h2 class="fw-bold mb-4"><i class="bi bi-person-circle text-gradient me-2"></i> Your Profile</h2>
+        
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="glass-panel p-4 text-center">
+                    <div class="bg-neon-purple rounded-circle d-inline-flex align-items-center justify-content-center text-white mb-3" style="width: 80px; height: 80px; font-size: 2rem;">
+                        {{ user.username[0] | upper }}
+                    </div>
+                    <h4 class="fw-bold">{{ user.username }}</h4>
+                    <p class="text-light-50">{{ user.email }}</p>
+                    <span class="badge bg-secondary mb-3">{{ user.role | capitalize }} Account</span>
+                    <hr class="border-secondary">
+                    <p class="small text-light-50">Member since {{ user.created_at[:10] }}</p>
+                </div>
+            </div>
+            
+            <div class="col-md-8">
+                <div class="glass-panel p-4">
+                    <h5 class="fw-bold mb-4">Account Details</h5>
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label text-light-50">Username</label>
+                            <input type="text" class="form-control glass-input" value="{{ user.username }}" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-light-50">Email</label>
+                            <input type="email" class="form-control glass-input" value="{{ user.email }}" readonly>
+                        </div>
+                        
+                        <h5 class="fw-bold mb-3 mt-5">Security</h5>
+                        <button type="button" class="btn btn-outline-neon rounded-pill">Change Password</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

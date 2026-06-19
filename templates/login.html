@@ -1,0 +1,42 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<section class="py-5 d-flex align-items-center min-vh-100">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5 reveal-on-scroll">
+                <div class="glass-panel p-5">
+                    <div class="text-center mb-4">
+                        <i class="bi bi-box-seam fs-1 text-neon-cyan mb-3 d-inline-block anti-gravity-img"></i>
+                        <h2 class="fw-bold text-gradient">Welcome Back</h2>
+                        <p class="text-muted">Sign in to your GravEcom account</p>
+                    </div>
+                    
+                    <form action="{{ url_for('login') }}" method="POST">
+                        <div class="mb-3">
+                            <label class="form-label text-light-50">Email Address</label>
+                            <input type="email" name="email" class="form-control glass-input py-2 rounded-pill px-4" placeholder="name@example.com" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label text-light-50">Password</label>
+                            <input type="password" name="password" class="form-control glass-input py-2 rounded-pill px-4" placeholder="••••••••" required>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="rememberMe">
+                                <label class="form-check-label text-light-50 small" for="rememberMe">Remember me</label>
+                            </div>
+                            <a href="#" class="small text-neon-cyan text-decoration-none">Forgot password?</a>
+                        </div>
+                        <button type="submit" class="btn btn-neon-purple rounded-pill w-100 py-2 fw-bold">Sign In <i class="bi bi-arrow-right ms-2"></i></button>
+                    </form>
+                    
+                    <div class="text-center mt-4 text-light-50 small">
+                        Don't have an account? <a href="{{ url_for('register') }}" class="text-neon-cyan fw-bold text-decoration-none">Create one</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

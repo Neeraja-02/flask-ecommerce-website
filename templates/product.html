@@ -1,0 +1,54 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<section class="py-5 mt-5">
+    <div class="container">
+        <div class="row gx-5">
+            <div class="col-md-6 reveal-on-scroll">
+                <div class="glass-panel p-4 text-center h-100 d-flex align-items-center justify-content-center anti-gravity-card">
+                    <img src="{{ product.image_url }}" alt="{{ product.title }}" class="img-fluid anti-gravity-img" style="max-height: 400px; object-fit: contain;">
+                </div>
+            </div>
+            <div class="col-md-6 mt-4 mt-md-0 reveal-on-scroll">
+                <span class="badge bg-neon-purple rounded-pill mb-2">Category</span>
+                <h1 class="fw-bold mb-3">{{ product.title }}</h1>
+                <div class="d-flex align-items-center mb-4">
+                    <div class="text-warning me-2">
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-half"></i>
+                    </div>
+                    <span class="text-light-50 small">(4.5/5 from 120 reviews)</span>
+                </div>
+                <h2 class="text-gradient fw-bold mb-4">${{ "%.2f"|format(product.price) }}</h2>
+                <p class="text-light-50 mb-4">{{ product.description }}</p>
+                
+                <div class="mb-4">
+                    <label class="form-label text-white">Select Variant</label>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-outline-neon active">Standard</button>
+                        <button class="btn btn-outline-neon">Pro</button>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-3 mt-5">
+                    <form action="{{ url_for('add_to_cart', product_id=product.id) }}" method="POST" class="flex-grow-1 d-flex gap-2">
+                        <div class="quantity-wrapper position-relative" style="width: 100px;">
+                            <input type="number" name="quantity" class="form-control glass-input text-center h-100 fw-bold" value="1" min="1" max="99">
+                        </div>
+                        <button type="submit" class="btn btn-neon-purple rounded-pill flex-grow-1 py-3 fw-bold"><i class="bi bi-cart-plus ms-2"></i> Add to Cart</button>
+                    </form>
+                    <button class="btn btn-outline-neon rounded-pill px-4"><i class="bi bi-heart"></i></button>
+                </div>
+                
+                <div class="mt-5 pt-4 border-top border-secondary">
+                    <p class="mb-1"><i class="bi bi-truck text-neon-cyan me-2"></i> Free shipping on orders over $50</p>
+                    <p class="mb-0"><i class="bi bi-shield-check text-neon-purple me-2"></i> 30-day money-back guarantee</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
